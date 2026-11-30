@@ -69,10 +69,9 @@ export default function OfficeTodoCard({ onNavigate }) {
             ) : null}
             <style>{`
                 .ot-empty { padding: 12px 16px; margin: 0; color: ${gen2.muted}; font-size: 12.5px; }
-                .ot-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-                .ot-tile { display: flex; flex-direction: column; gap: 3px; padding: 14px 16px; border: 0; border-left: 1px solid ${gen2.hair};
-                    background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
-                .ot-tile:first-child { border-left: 0; }
+                .ot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; }
+                .ot-tile { display: flex; flex-direction: column; gap: 4px; aspect-ratio: 1; min-width: 0; padding: 14px;
+                    border: 1px solid ${gen2.hair}; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
                 .ot-tile:hover { background: ${gen2.surfaceWarm}; }
                 .ot-tile:focus-visible { outline: 2px solid ${gen2.green}; outline-offset: -2px; }
                 .ot-v { font-family: ${gen2Fonts.serif}; font-size: 30px; line-height: 1; font-weight: 650; color: ${gen2.ink}; font-variant-numeric: tabular-nums; }
@@ -80,11 +79,12 @@ export default function OfficeTodoCard({ onNavigate }) {
                 .ot-l { font-weight: 600; font-size: 13px; color: ${gen2.ink}; }
                 .ot-s { font-size: 12px; color: ${gen2.muted}; }
                 .ot-s.red { font-weight: 600; }
-                .ot-go { font-size: 12px; color: ${gen2.green}; font-weight: 600; margin-top: 4px; }
-                @media (max-width: 1100px) {
-                    .ot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-                    .ot-tile:nth-child(3) { border-left: 0; }
-                    .ot-tile:nth-child(n+3) { border-top: 1px solid ${gen2.hair}; }
+                .ot-go { font-size: 12px; color: ${gen2.green}; font-weight: 600; margin-top: auto; }
+                @media (min-width: 1024px) and (max-width: 1439px) {
+                    .ot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+                }
+                @media (max-width: 480px) {
+                    .ot-tile { aspect-ratio: auto; }
                 }
             `}</style>
         </section>
