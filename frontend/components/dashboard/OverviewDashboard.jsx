@@ -319,17 +319,16 @@ export default function OverviewDashboard({ data, onNavigate }) {
                 <div className="overview-col overview-col-left">
                     <AttentionQueue rows={data.queue} onOpenCase={openCase} onRunAction={runAction} />
                     <IssuePressureCard signals={data.mediaLoaded ? data.media : null} onNavigate={go} />
-                    <OfficeTodoCard onNavigate={go} />
                 </div>
                 <div className="overview-col overview-col-right">
                     <GovtTrackingCard syncIssues={data.govt.syncIssues} issues={data.govt.issues} onOpenCase={openCase} />
                     <PresenceMap presence={data.presence} />
                     <TodayAgenda items={data.today} />
                     <RecentMovement items={data.movement} />
+                    <OfficeTodoCard onNavigate={go} />
+                    <LocalSignals items={data.media} loaded={data.mediaLoaded} />
                 </div>
             </div>
-
-            <LocalSignals items={data.media} loaded={data.mediaLoaded} />
 
             <style>{`
                 .overview-dashboard {
@@ -800,23 +799,21 @@ export default function OverviewDashboard({ data, onNavigate }) {
                     line-height: 1.3;
                 }
 
-                .media-strip {
-                    margin-top: 14px;
-                }
-
                 .signal-list {
                     display: grid;
                     grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 10px;
+                    padding: 12px;
                 }
 
                 .signal-row {
-                    padding: 12px 16px;
-                    border-bottom: 1px solid ${C.border};
+                    display: flex;
+                    flex-direction: column;
+                    aspect-ratio: 1;
+                    margin: 0;
+                    padding: 12px;
+                    border: 1px solid ${C.border};
                     min-width: 0;
-                }
-
-                .signal-row:nth-child(odd) {
-                    border-right: 1px solid ${C.border};
                 }
 
                 .signal-row.low {
@@ -834,7 +831,7 @@ export default function OverviewDashboard({ data, onNavigate }) {
 
                 .signal-title {
                     display: block;
-                    margin: 3px 0 6px;
+                    margin: 6px 0 8px;
                     color: ${C.ink};
                     font-size: 13.5px;
                     font-weight: 600;
@@ -847,6 +844,7 @@ export default function OverviewDashboard({ data, onNavigate }) {
                 }
 
                 .signal-tags {
+                    margin-top: auto;
                     display: flex;
                     flex-wrap: wrap;
                     gap: 6px;
@@ -877,6 +875,11 @@ export default function OverviewDashboard({ data, onNavigate }) {
                     font-size: 12px;
                     color: ${C.red};
                     font-weight: 600;
+                }
+
+                .signal-list .signal-empty {
+                    grid-column: 1 / -1;
+                    padding: 0;
                 }
 
                 .signal-empty,
@@ -931,13 +934,21 @@ export default function OverviewDashboard({ data, onNavigate }) {
                     .overview-col-right > :nth-child(2) { order: 3; flex: 1 1 calc(50% - 7px); min-width: 0; }  /* Presence Map */
                     .overview-col-left > :nth-child(2) { order: 4; flex: 1 1 100%; }                       /* Issue Pressure */
                     .overview-col-right > :nth-child(3) { order: 5; flex: 1 1 100%; }                      /* Today */
-                    .overview-col-left > :nth-child(3) { order: 6; flex: 1 1 100%; }                       /* Office To-do */
+                    .overview-col-right > :nth-child(5) { order: 6; flex: 1 1 100%; }                      /* Office To-do */
                     .overview-col-right > :nth-child(4) { order: 7; flex: 1 1 100%; }                      /* Recent Movement */
+                    .overview-col-right > :nth-child(6) { order: 8; flex: 1 1 100%; }                      /* Local Signals */
 
                     .queue-empty,
                     .queue-header,
                     .queue-row {
                         grid-template-columns: minmax(116px, 0.68fr) minmax(300px, 2.2fr) minmax(140px, 0.88fr) minmax(116px, 0.72fr) minmax(130px, 0.78fr);
+                    }
+                }
+
+                /* Single full-width stack: four across keeps the square cards small. */
+                @media (min-width: 1024px) and (max-width: 1439px) {
+                    .signal-list {
+                        grid-template-columns: repeat(4, minmax(0, 1fr));
                     }
                 }
 
@@ -1114,8 +1125,8 @@ export default function OverviewDashboard({ data, onNavigate }) {
                         grid-template-columns: 1fr;
                     }
 
-                    .signal-row:nth-child(odd) {
-                        border-right: 0;
+                    .signal-row {
+                        aspect-ratio: auto;
                     }
                 }
             `}</style>
